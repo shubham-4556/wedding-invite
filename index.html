@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shubham & Supriya Wedding</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Cinzel+Decorative:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #f0d080;
+    --gold-dark: #8b6914;
+    --maroon: #6b1a1a;
+    --cream: #fdf6e3;
+    --cream-dark: #f5e8c0;
+    --text-dark: #2a1a0a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #1a0a00;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+  }
+
+  /* PETALS */
+  .petals-container { position: fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:0; overflow:hidden; }
+  .petal { position:absolute; top:-40px; font-size:18px; animation:falling linear infinite; opacity:0.7; }
+  @keyframes falling { 0%{transform:translateY(-40px) rotate(0deg);opacity:.8} 100%{transform:translateY(110vh) rotate(360deg);opacity:0} }
+
+  /* MAIN CARD */
+  .card {
+    position:relative; z-index:1; width:min(680px,96vw);
+    background:var(--cream); border-radius:4px;
+    box-shadow:0 0 80px rgba(201,168,76,.4),0 0 200px rgba(107,26,26,.3);
+    overflow:hidden; animation:cardReveal 1.5s ease forwards; opacity:0;
+  }
+  @keyframes cardReveal { 0%{opacity:0;transform:scale(.85) translateY(30px)} 100%{opacity:1;transform:scale(1) translateY(0)} }
+  .card::before { content:''; position:absolute; inset:10px; border:1.5px solid var(--gold); pointer-events:none; z-index:10; }
+  .card::after  { content:''; position:absolute; inset:14px; border:.5px solid rgba(201,168,76,.4); pointer-events:none; z-index:10; }
+
+  /* HEADER */
+  .header { background:linear-gradient(160deg,var(--maroon) 0%,#3d0e0e 50%,var(--maroon) 100%); padding:40px 30px 50px; text-align:center; position:relative; overflow:hidden; }
+  .header::before { content:''; position:absolute; inset:0; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 5 L35 20 L50 20 L38 30 L43 45 L30 35 L17 45 L22 30 L10 20 L25 20 Z' fill='none' stroke='rgba(201,168,76,0.1)' stroke-width='0.5'/%3E%3C/svg%3E"); opacity:.5; }
+  .bismillah { font-style:italic; color:var(--gold-light); font-size:13px; letter-spacing:3px; margin-bottom:12px; opacity:0; animation:fadeUp .8s ease .5s forwards; }
+  .with-blessing { color:var(--gold-light); font-size:11px; letter-spacing:4px; text-transform:uppercase; margin-bottom:8px; opacity:0; animation:fadeUp .8s ease .7s forwards; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(15px)} to{opacity:1;transform:translateY(0)} }
+  .ornament-line { display:flex; align-items:center; justify-content:center; gap:12px; margin:10px 0; opacity:0; animation:fadeUp .8s ease .9s forwards; }
+  .ornament-line .line { flex:1; height:1px; background:linear-gradient(to right,transparent,var(--gold),transparent); max-width:120px; }
+  .ornament-line .diamond { width:8px; height:8px; background:var(--gold); transform:rotate(45deg); }
+
+  /* NAMES */
+  .names-section { text-align:center; padding:30px 20px 10px; opacity:0; animation:fadeUp 1s ease 1.8s forwards; }
+  .couple-names { font-family:'Playfair Display',serif; font-size:clamp(32px,7vw,52px); color:var(--maroon); line-height:1.1; font-weight:700; }
+  .couple-names .ampersand { font-family:'Cormorant Garamond',serif; font-style:italic; color:var(--gold-dark); font-size:1.3em; display:block; line-height:1; animation:pulse 3s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.05)} }
+  .gold-divider { text-align:center; color:var(--gold); font-size:22px; letter-spacing:8px; margin:8px 0; opacity:0; animation:fadeUp .8s ease 2s forwards; }
+
+  /* EVENTS as BUTTONS */
+  .events-section { padding:20px 30px 30px; opacity:0; animation:fadeUp 1s ease 2.2s forwards; }
+  .events-title { font-family:'Cinzel Decorative',cursive; font-size:11px; color:var(--gold-dark); letter-spacing:4px; text-align:center; margin-bottom:16px; }
+  .events-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+
+  .event-btn {
+    background:linear-gradient(135deg,var(--cream-dark),var(--cream));
+    border:1px solid rgba(201,168,76,.4); border-radius:2px;
+    padding:16px 16px 22px; text-align:center;
+    cursor:pointer; transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+    position:relative; overflow:hidden; font-family:inherit; width:100%;
+  }
+  .event-btn::after {
+    content:'✦ TAP TO EXPLORE ✦';
+    position:absolute; bottom:0; left:0; right:0;
+    background:var(--maroon); color:var(--gold-light);
+    font-size:8px; letter-spacing:2px; font-family:'Cinzel Decorative',cursive;
+    padding:4px 0; transform:translateY(100%); transition:transform .25s ease;
+  }
+  .event-btn:hover::after,.event-btn:focus::after { transform:translateY(0); }
+  .event-btn:hover,.event-btn:focus { transform:translateY(-4px); box-shadow:0 10px 28px rgba(107,26,26,.25); border-color:var(--gold); outline:none; }
+  .event-btn:active { transform:scale(.97); }
+
+  .event-btn.main { grid-column:1/-1; background:linear-gradient(135deg,var(--maroon),#3d0e0e); border-color:var(--gold); }
+  .event-btn.main .event-name,.event-btn.main .event-date,.event-btn.main .event-day { color:var(--gold-light); }
+  .event-btn.main .event-emoji { font-size:30px; }
+  .event-btn.main::after { background:var(--gold); color:var(--maroon); }
+
+  .event-emoji { font-size:22px; margin-bottom:6px; display:block; }
+  .event-name { font-family:'Cinzel Decorative',cursive; font-size:9px; color:var(--maroon); letter-spacing:2px; text-transform:uppercase; margin-bottom:4px; }
+  .event-date { font-family:'Playfair Display',serif; font-size:17px; font-weight:700; color:var(--maroon); }
+  .event-day  { font-size:10px; color:var(--gold-dark); letter-spacing:1px; margin-top:2px; }
+
+  /* FAMILY */
+  .family-section { padding:20px 28px 28px; background:linear-gradient(180deg,var(--cream) 0%,#faefd6 100%); opacity:0; animation:fadeUp 1s ease 2.4s forwards; }
+  .family-header { margin-bottom:18px; }
+  .families-grid { display:grid; grid-template-columns:1fr auto 1fr; gap:0; align-items:start; }
+  .family-card { padding:16px 14px; }
+  .family-title { font-family:'Cinzel Decorative',cursive; font-size:10px; color:var(--maroon); letter-spacing:2px; text-transform:uppercase; display:flex; align-items:center; gap:8px; margin-bottom:14px; border-bottom:1px solid rgba(201,168,76,.4); padding-bottom:8px; }
+  .family-emoji { font-size:16px; }
+  .family-tree { display:flex; flex-direction:column; gap:8px; }
+  .family-member { display:flex; flex-direction:column; gap:1px; padding:6px 8px; border-radius:2px; border-left:2px solid rgba(201,168,76,.3); }
+  .family-member.highlight { border-left-color:var(--maroon); background:rgba(107,26,26,.04); }
+  .member-role { font-size:9px; letter-spacing:2px; text-transform:uppercase; color:var(--gold-dark); font-family:'Cinzel Decorative',cursive; }
+  .member-name { font-family:'Playfair Display',serif; font-size:13px; color:var(--text-dark); font-weight:600; }
+  .family-address { display:flex; gap:8px; align-items:flex-start; margin-top:6px; font-size:11.5px; color:#5a3a1a; line-height:1.6; font-style:italic; }
+  .family-phone { display:flex; gap:8px; align-items:center; font-size:12px; color:var(--maroon); font-weight:600; }
+  .family-phone a { color:inherit; text-decoration:none; }
+  .addr-icon { font-size:14px; flex-shrink:0; margin-top:2px; }
+  .family-divider { display:flex; flex-direction:column; align-items:center; padding:20px 6px; }
+  .vline { width:1px; flex:1; background:linear-gradient(to bottom,transparent,var(--gold),transparent); min-height:60px; }
+  .heart-center { font-size:20px; padding:8px 0; }
+
+  /* FOOTER */
+  .footer { background:linear-gradient(160deg,var(--maroon) 0%,#3d0e0e 100%); padding:20px 30px; text-align:center; }
+  .footer-text { color:var(--gold-light); font-style:italic; font-size:14px; line-height:1.7; opacity:0; animation:fadeUp .8s ease 2.5s forwards; }
+  .footer-names { font-family:'Cinzel Decorative',cursive; font-size:10px; color:var(--gold); letter-spacing:3px; margin-top:10px; opacity:0; animation:fadeUp .8s ease 2.7s forwards; }
+
+  /* CORNERS */
+  .corner { position:absolute; width:40px; height:40px; z-index:11; }
+  .corner svg { width:100%; height:100%; }
+  .corner.tl { top:18px; left:18px; }
+  .corner.tr { top:18px; right:18px; transform:scaleX(-1); }
+  .corner.bl { bottom:18px; left:18px; transform:scaleY(-1); }
+  .corner.br { bottom:18px; right:18px; transform:scale(-1); }
+
+  /* ═══════════════════════════════════════
+     EVENT OVERLAY / SECOND PAGE
+  ═══════════════════════════════════════ */
+  .event-overlay {
+    position:fixed; inset:0; z-index:2000;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(10,3,0,0); pointer-events:none;
+    transition:background .5s ease;
+  }
+  .event-overlay.active { background:rgba(5,1,0,.93); pointer-events:all; }
+
+  .event-page {
+    position:relative; width:min(600px,95vw);
+    max-height:92vh; overflow-y:auto; border-radius:6px;
+    transform:scale(.6) translateY(60px); opacity:0;
+    transition:transform .55s cubic-bezier(.34,1.56,.64,1),opacity .4s ease;
+    scrollbar-width:none;
+  }
+  .event-page::-webkit-scrollbar { display:none; }
+  .event-overlay.active .event-page { transform:scale(1) translateY(0); opacity:1; }
+
+  /* themes */
+  .ep-wedding   { background:linear-gradient(160deg,#1a0018 0%,#3d0e0e 40%,#1a0010 100%); }
+  .ep-tilak     { background:linear-gradient(160deg,#0d1a00 0%,#1a3300 50%,#0d1a00 100%); }
+  .ep-haldi     { background:linear-gradient(160deg,#1a1000 0%,#3d2a00 50%,#1a1000 100%); }
+  .ep-reception { background:linear-gradient(160deg,#00081a 0%,#001433 50%,#00081a 100%); }
+
+  .ep-inner { padding:40px 32px 36px; position:relative; }
+
+  .ep-back {
+    position:absolute; top:14px; right:14px;
+    background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.25);
+    color:#fff; font-size:10px; letter-spacing:2px; padding:7px 14px;
+    border-radius:2px; cursor:pointer; font-family:'Cinzel Decorative',cursive;
+    transition:background .2s; z-index:5;
+  }
+  .ep-back:hover { background:rgba(255,255,255,.22); }
+
+  .ep-canvas-wrap { width:100%; border-radius:4px; overflow:hidden; margin-bottom:26px; border:1px solid rgba(201,168,76,.2); }
+  .ep-canvas { width:100%; height:240px; display:block; }
+
+  .ep-center { text-align:center; color:#fff; }
+  .ep-badge { font-size:46px; display:block; margin-bottom:8px; animation:epBounce 2.2s ease-in-out infinite; }
+  @keyframes epBounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-9px)} }
+  .ep-event-name { font-family:'Cinzel Decorative',cursive; font-size:clamp(11px,3.5vw,16px); color:var(--gold-light); letter-spacing:4px; margin-bottom:6px; }
+  .ep-date { font-family:'Playfair Display',serif; font-size:clamp(26px,7vw,44px); font-weight:700; line-height:1.1; margin-bottom:4px; }
+  .ep-day  { font-size:13px; letter-spacing:4px; opacity:.65; text-transform:uppercase; margin-bottom:18px; }
+  .ep-divider { width:80px; height:1px; background:var(--gold); margin:0 auto 18px; }
+  .ep-desc { font-size:clamp(14px,3.5vw,15.5px); line-height:1.85; opacity:.9; max-width:400px; margin:0 auto 24px; }
+
+  .ep-ritual-list { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-bottom:24px; }
+  .ep-ritual { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.2); border-radius:20px; padding:5px 14px; font-size:11.5px; letter-spacing:1px; color:#fff; }
+
+  .ep-countdown { background:rgba(0,0,0,.3); border:1px solid rgba(201,168,76,.3); border-radius:4px; padding:16px; display:flex; justify-content:center; gap:28px; }
+  .ep-count-item { text-align:center; }
+  .ep-count-num { font-family:'Playfair Display',serif; font-size:34px; font-weight:700; color:var(--gold-light); display:block; line-height:1; }
+  .ep-count-label { font-size:9px; letter-spacing:2px; opacity:.6; text-transform:uppercase; }
+
+  /* RESPONSIVE */
+  @media (max-width:520px) {
+    .events-grid { grid-template-columns:1fr; }
+    .event-btn.main { grid-column:1; }
+    .families-grid { grid-template-columns:1fr; }
+    .family-divider { flex-direction:row; padding:10px 0; }
+    .vline { width:40px; height:1px; min-height:unset; background:linear-gradient(to right,transparent,var(--gold),transparent); }
+    .family-card { padding:12px 6px; }
+    .member-name { font-size:12px; }
+    .ep-inner { padding:24px 16px 28px; }
+    .ep-countdown { gap:16px; }
+  }
+  @media (max-width:380px) {
+    .couple-names { font-size:28px; }
+    .events-section,.family-section { padding:16px 14px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="petals-container" id="petals"></div>
+
+<!-- ═══════ MAIN INVITATION CARD ═══════ -->
+<div class="card">
+  <div class="corner tl"><svg viewBox="0 0 40 40" fill="none"><path d="M5 5 L5 25 Q5 35 15 35 L35 35" stroke="#c9a84c" stroke-width="1.5" fill="none"/><circle cx="5" cy="5" r="2.5" fill="#c9a84c"/><circle cx="35" cy="35" r="2" fill="#c9a84c"/><path d="M5 15 Q15 5 25 5" stroke="#c9a84c" stroke-width="0.8" fill="none" opacity="0.5"/></svg></div>
+  <div class="corner tr"><svg viewBox="0 0 40 40" fill="none"><path d="M5 5 L5 25 Q5 35 15 35 L35 35" stroke="#c9a84c" stroke-width="1.5" fill="none"/><circle cx="5" cy="5" r="2.5" fill="#c9a84c"/><circle cx="35" cy="35" r="2" fill="#c9a84c"/><path d="M5 15 Q15 5 25 5" stroke="#c9a84c" stroke-width="0.8" fill="none" opacity="0.5"/></svg></div>
+  <div class="corner bl"><svg viewBox="0 0 40 40" fill="none"><path d="M5 5 L5 25 Q5 35 15 35 L35 35" stroke="#c9a84c" stroke-width="1.5" fill="none"/><circle cx="5" cy="5" r="2.5" fill="#c9a84c"/><circle cx="35" cy="35" r="2" fill="#c9a84c"/><path d="M5 15 Q15 5 25 5" stroke="#c9a84c" stroke-width="0.8" fill="none" opacity="0.5"/></svg></div>
+  <div class="corner br"><svg viewBox="0 0 40 40" fill="none"><path d="M5 5 L5 25 Q5 35 15 35 L35 35" stroke="#c9a84c" stroke-width="1.5" fill="none"/><circle cx="5" cy="5" r="2.5" fill="#c9a84c"/><circle cx="35" cy="35" r="2" fill="#c9a84c"/><path d="M5 15 Q15 5 25 5" stroke="#c9a84c" stroke-width="0.8" fill="none" opacity="0.5"/></svg></div>
+
+  <div class="header">
+    <div class="bismillah">✦ With Great Joy & Blessings ✦</div>
+    <div class="with-blessing" id="countdownBanner">Together with their families</div>
+    <div class="ornament-line"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+  </div>
+
+  <div class="names-section">
+    <div class="couple-names">Shubham<span class="ampersand">&</span>Supriya</div>
+  </div>
+  <div class="gold-divider">✦ ❧ ✦</div>
+
+  <!-- EVENT BUTTONS -->
+  <div class="events-section">
+    <div class="events-title">✦ Click a Date to Explore ✦</div>
+    <div class="events-grid">
+      <button class="event-btn main" onclick="openEvent('wedding')">
+        <span class="event-emoji">💍</span>
+        <div class="event-name">Wedding Ceremony</div>
+        <div class="event-date">25 April 2026</div>
+        <div class="event-day">Saturday</div>
+      </button>
+      <button class="event-btn" onclick="openEvent('tilak')">
+        <span class="event-emoji">🪔</span>
+        <div class="event-name">Tilak Utsav</div>
+        <div class="event-date">22 April 2026</div>
+        <div class="event-day">Wednesday</div>
+      </button>
+      <button class="event-btn" onclick="openEvent('haldi')">
+        <span class="event-emoji">🌸</span>
+        <div class="event-name">Haldi &amp; Mehandi</div>
+        <div class="event-date">24 April 2026</div>
+        <div class="event-day">Friday</div>
+      </button>
+      <button class="event-btn" onclick="openEvent('reception')">
+        <span class="event-emoji">🥂</span>
+        <div class="event-name">Reception</div>
+        <div class="event-date">27 April 2026</div>
+        <div class="event-day">Monday</div>
+      </button>
+    </div>
+  </div>
+
+  <!-- FAMILY -->
+  <div class="family-section">
+    <div class="family-header">
+      <div class="ornament-line" style="opacity:1;">
+        <div class="line"></div><div class="diamond"></div>
+        <span style="color:var(--gold);font-size:13px;letter-spacing:3px;font-family:'Cinzel Decorative',cursive;">FAMILIES</span>
+        <div class="diamond"></div><div class="line"></div>
+      </div>
+    </div>
+    <div class="families-grid">
+      <div class="family-card">
+        <div class="family-title"><span class="family-emoji">🤵</span><span>Groom's Family</span></div>
+        <div class="family-tree">
+          <div class="family-member"><span class="member-role">Late Grandfather</span><span class="member-name">Late Parmeshwar Deo</span></div>
+          <div class="family-member"><span class="member-role">Grandmother</span><span class="member-name">Smt. Sudha Devi</span></div>
+          <div class="family-member highlight"><span class="member-role">Father</span><span class="member-name">Shiv Narayan Deo</span></div>
+          <div class="family-member highlight"><span class="member-role">Mother</span><span class="member-name">Rajani Devi</span></div>
+          <div class="family-address"><span class="addr-icon">📍</span><span>Vill- Kusmaha, Po- Deopur,<br>Jasidih, Deoghar, Jharkhand</span></div>
+          <div class="family-phone"><span class="addr-icon">📞</span><a href="tel:9006743902">9006743902</a></div>
+        </div>
+      </div>
+      <div class="family-divider"><div class="vline"></div><div class="heart-center">💛</div><div class="vline"></div></div>
+      <div class="family-card">
+        <div class="family-title"><span class="family-emoji">👰</span><span>Bride's Family</span></div>
+        <div class="family-tree">
+          <div class="family-member"><span class="member-role">Grandfather</span><span class="member-name">Shri Maheshwar Prasad Singh</span></div>
+          <div class="family-member"><span class="member-role">Grandmother</span><span class="member-name">Smt. Geeta Devi</span></div>
+          <div class="family-member highlight"><span class="member-role">Father</span><span class="member-name">Dhananjay Singh</span></div>
+          <div class="family-member highlight"><span class="member-role">Mother</span><span class="member-name">Sunaina Devi</span></div>
+          <div class="family-address"><span class="addr-icon">📍</span><span>Vill- Terukha, Po- Sono,<br>Jamui, Bihar</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-text">"Two hearts, one soul — beginning a beautiful journey together."</div>
+    <div class="footer-names">SHUBHAM ♥ SUPRIYA — APRIL 2026</div>
+  </div>
+</div>
+
+<!-- ═══════ EVENT OVERLAY SECOND PAGE ═══════ -->
+<div class="event-overlay" id="eventOverlay" onclick="handleOverlayClick(event)">
+  <div class="event-page" id="eventPage"></div>
+</div>
+
+<script>
+// ── Petals
+const petalEmojis=['🌸','🌺','🌼','✿','❀','🌹'];
+const pc=document.getElementById('petals');
+for(let i=0;i<25;i++){
+  const p=document.createElement('div'); p.className='petal';
+  p.textContent=petalEmojis[Math.floor(Math.random()*petalEmojis.length)];
+  p.style.left=Math.random()*100+'vw';
+  p.style.animationDuration=(4+Math.random()*6)+'s';
+  p.style.animationDelay=(Math.random()*8)+'s';
+  p.style.fontSize=(12+Math.random()*16)+'px';
+  pc.appendChild(p);
+}
+
+// ── Countdown banner
+function updateBanner(){
+  const diff=new Date('2026-04-25')-new Date();
+  if(diff>0){
+    const d=Math.floor(diff/(864e5));
+    document.getElementById('countdownBanner').textContent=d+' days until the wedding 💛';
+  }
+}
+updateBanner(); setInterval(updateBanner,60000);
+
+// ── Event definitions
+const EVENTS={
+  wedding:{
+    name:'Wedding Ceremony',emoji:'💍',date:'25 April 2026',day:'Saturday',
+    target:new Date('2026-04-25'),theme:'ep-wedding',dateColor:'#ffb3b3',
+    desc:'The sacred union of Shubham & Supriya. Join us as they exchange vows and begin their beautiful journey, surrounded by love, blessings, and the warmth of family.',
+    rituals:['Varmala 🌺','Saat Pheras 🔥','Sindoor Daan ❤️','Vidai 🕊️'],
+    draw:drawWedding
+  },
+  tilak:{
+    name:'Tilak Utsav',emoji:'🪔',date:'22 April 2026',day:'Wednesday',
+    target:new Date('2026-04-22'),theme:'ep-tilak',dateColor:'#b8f0a0',
+    desc:'The auspicious Tilak ceremony where the groom is formally welcomed by the bride\'s family, marking the official beginning of wedding celebrations with joy and festivity.',
+    rituals:['Tilak Lagana 🪔','Aarti 🌸','Gift Exchange 🎁','Grand Feast 🍽️'],
+    draw:drawTilak
+  },
+  haldi:{
+    name:'Haldi & Mehandi',emoji:'🌸',date:'24 April 2026',day:'Friday',
+    target:new Date('2026-04-24'),theme:'ep-haldi',dateColor:'#ffe680',
+    desc:'A vibrant pre-wedding celebration filled with turmeric blessings and intricate henna art. Dance, music, and laughter as both families unite in festive joy.',
+    rituals:['Haldi Ceremony 💛','Mehandi Art 🌿','Sangeet Night 🎵','Dance & Masti 💃'],
+    draw:drawHaldi
+  },
+  reception:{
+    name:'Reception',emoji:'🥂',date:'27 April 2026',day:'Monday',
+    target:new Date('2026-04-27'),theme:'ep-reception',dateColor:'#a0c8ff',
+    desc:'A grand evening to celebrate the newlyweds! Join us for a night of glittering lights, music, dancing, and merriment as we welcome Shubham & Supriya into married life.',
+    rituals:['Grand Entry 👑','Cake Cutting 🎂','First Dance 💫','Toast & Celebrate 🎊'],
+    draw:drawReception
+  }
+};
+
+let animId=null;
+
+function openEvent(key){
+  const ev=EVENTS[key];
+  const overlay=document.getElementById('eventOverlay');
+  const page=document.getElementById('eventPage');
+  if(animId){cancelAnimationFrame(animId);animId=null;}
+
+  const diff=ev.target-new Date();
+  const days=Math.max(0,Math.floor(diff/864e5));
+  const hrs=Math.max(0,Math.floor((diff%864e5)/36e5));
+  const min=Math.max(0,Math.floor((diff%36e5)/6e4));
+
+  page.className='event-page '+ev.theme;
+  page.innerHTML=`
+    <div class="ep-inner">
+      <button class="ep-back" onclick="closeEvent()">✕ BACK</button>
+      <div class="ep-canvas-wrap"><canvas class="ep-canvas" id="epCanvas"></canvas></div>
+      <div class="ep-center">
+        <span class="ep-badge">${ev.emoji}</span>
+        <div class="ep-event-name">${ev.name}</div>
+        <div class="ep-date" style="color:${ev.dateColor}">${ev.date}</div>
+        <div class="ep-day">${ev.day}</div>
+        <div class="ep-divider"></div>
+        <div class="ep-desc">${ev.desc}</div>
+        <div class="ep-ritual-list">${ev.rituals.map(r=>'<div class="ep-ritual">'+r+'</div>').join('')}</div>
+        <div class="ep-countdown">
+          <div class="ep-count-item"><span class="ep-count-num">${days}</span><span class="ep-count-label">Days</span></div>
+          <div class="ep-count-item"><span class="ep-count-num">${hrs}</span><span class="ep-count-label">Hours</span></div>
+          <div class="ep-count-item"><span class="ep-count-num">${min}</span><span class="ep-count-label">Minutes</span></div>
+        </div>
+      </div>
+    </div>`;
+
+  overlay.classList.add('active');
+  document.body.style.overflow='hidden';
+  setTimeout(()=>{
+    const c=document.getElementById('epCanvas');
+    if(c) ev.draw(c);
+  },120);
+}
+
+function closeEvent(){
+  document.getElementById('eventOverlay').classList.remove('active');
+  document.body.style.overflow='';
+  if(animId){cancelAnimationFrame(animId);animId=null;}
+}
+function handleOverlayClick(e){if(e.target===document.getElementById('eventOverlay'))closeEvent();}
+
+// ─────────────────────────────────────────
+// CANVAS ANIMATIONS
+// ─────────────────────────────────────────
+
+// ── WEDDING: two golden rings orbiting + heart beat + floating hearts
+function drawWedding(canvas){
+  const ctx=canvas.getContext('2d');
+  let t=0;
+  const pts=Array.from({length:35},()=>({
+    x:Math.random()*800,y:Math.random()*240,
+    vx:(Math.random()-.5)*.8,vy:-.5-Math.random()*.8,
+    r:2+Math.random()*4,isHeart:Math.random()>.5
+  }));
+  function frame(){
+    canvas.width=canvas.offsetWidth; canvas.height=240;
+    const W=canvas.width,H=canvas.height,cx=W/2,cy=H/2;
+    // bg
+    const bg=ctx.createRadialGradient(cx,cy,10,cx,cy,W*.7);
+    bg.addColorStop(0,'#3d0e0e'); bg.addColorStop(1,'#0a0308');
+    ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+    // sparkle stars
+    for(let i=0;i<6;i++){
+      const sx=cx+Math.cos(t*.7+i*Math.PI/3)*W*.38;
+      const sy=cy+Math.sin(t*.7+i*Math.PI/3)*H*.32;
+      ctx.beginPath(); ctx.arc(sx,sy,1.5,0,Math.PI*2);
+      ctx.fillStyle=`rgba(255,230,100,${.4+.4*Math.sin(t*2+i)})`; ctx.fill();
+    }
+    // Ring 1
+    const r1x=cx+Math.cos(t*.9)*32, r1y=cy+Math.sin(t*.9)*10;
+    // Ring 2
+    const r2x=cx-Math.cos(t*.9)*32, r2y=cy-Math.sin(t*.9)*10;
+    [[r1x,r1y,'#c9a84c'],[r2x,r2y,'#f0d080']].forEach(([rx,ry,col])=>{
+      // outer ring glow
+      const grd=ctx.createRadialGradient(rx,ry,40,rx,ry,60);
+      grd.addColorStop(0,col.replace(')',',0.2)').replace('rgb','rgba')); grd.addColorStop(1,'transparent');
+      ctx.fillStyle=grd; ctx.fillRect(rx-70,ry-70,140,140);
+      ctx.beginPath(); ctx.arc(rx,ry,48,0,Math.PI*2);
+      ctx.strokeStyle=col; ctx.lineWidth=7; ctx.stroke();
+      // glint
+      ctx.beginPath(); ctx.arc(rx-14,ry-14,8,0,Math.PI*2);
+      ctx.fillStyle='rgba(255,255,255,.45)'; ctx.fill();
+    });
+    // Central heart
+    const hs=1+.1*Math.sin(t*3.5);
+    ctx.save(); ctx.translate(cx,cy); ctx.scale(hs,hs);
+    heart(ctx,0,0,26,'#e85a7a'); ctx.restore();
+    // Name text
+    ctx.font=`italic bold ${Math.floor(W*.038)}px 'Playfair Display',serif`;
+    ctx.fillStyle=`rgba(240,208,128,${.5+.3*Math.sin(t)})`;
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText('Shubham & Supriya',cx,cy+85);
+    // particles
+    pts.forEach(p=>{
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.y<-15){p.y=H+15;p.x=Math.random()*W;}
+      ctx.globalAlpha=.6+.3*Math.sin(t*1.5+p.x*.01);
+      if(p.isHeart){ctx.save();ctx.translate(p.x,p.y);ctx.scale(p.r/12,p.r/12);heart(ctx,0,0,12,'#e88080');ctx.restore();}
+      else{ctx.beginPath();ctx.arc(p.x,p.y,p.r*.7,0,Math.PI*2);ctx.fillStyle='#c9a84c';ctx.fill();}
+      ctx.globalAlpha=1;
+    });
+    t+=.03; animId=requestAnimationFrame(frame);
+  }
+  frame();
+}
+
+// ── TILAK: diya flames + OM symbol + tilak mark falling
+function drawTilak(canvas){
+  const ctx=canvas.getContext('2d');
+  let t=0;
+  const diyas=[{x:.15,y:.72},{x:.32,y:.82},{x:.5,y:.85},{x:.68,y:.82},{x:.85,y:.72},{x:.25,y:.62},{x:.75,y:.62}];
+  const sparks=Array.from({length:70},()=>({
+    x:Math.random()*800,y:Math.random()*240,
+    vx:(Math.random()-.5)*1.5,vy:-.8-Math.random(),r:1+Math.random()*2.5,life:Math.random()
+  }));
+  function frame(){
+    canvas.width=canvas.offsetWidth; canvas.height=240;
+    const W=canvas.width,H=canvas.height;
+    const bg=ctx.createLinearGradient(0,0,0,H);
+    bg.addColorStop(0,'#071500'); bg.addColorStop(1,'#0f2800');
+    ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+    // Diyas
+    diyas.forEach((d,i)=>{
+      const dx=d.x*W,dy=d.y*H,flk=.85+.15*Math.sin(t*4+i*1.3);
+      // Glow
+      const grd=ctx.createRadialGradient(dx,dy-14,0,dx,dy-10,35*flk);
+      grd.addColorStop(0,'rgba(255,200,40,.9)');
+      grd.addColorStop(.5,'rgba(255,100,0,.4)');
+      grd.addColorStop(1,'transparent');
+      ctx.fillStyle=grd; ctx.fillRect(dx-40,dy-50,80,75);
+      // Bowl
+      ctx.beginPath(); ctx.ellipse(dx,dy,16,7,0,0,Math.PI*2);
+      ctx.fillStyle='#c47a2a'; ctx.fill();
+      ctx.strokeStyle='#8b5200'; ctx.lineWidth=1; ctx.stroke();
+      // Wick
+      ctx.beginPath(); ctx.moveTo(dx,dy); ctx.lineTo(dx,dy-10);
+      ctx.strokeStyle='#4a3000'; ctx.lineWidth=2; ctx.stroke();
+      // Flame
+      ctx.beginPath();
+      ctx.moveTo(dx,dy-10);
+      ctx.bezierCurveTo(dx-5*flk,dy-18,dx-3*flk,dy-22,dx,dy-26*flk);
+      ctx.bezierCurveTo(dx+3*flk,dy-22,dx+5*flk,dy-18,dx,dy-10);
+      ctx.fillStyle=`rgba(255,220,50,${.9*flk})`; ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(dx,dy-12);
+      ctx.bezierCurveTo(dx-2,dy-18,dx-1,dy-21,dx,dy-22*flk);
+      ctx.bezierCurveTo(dx+1,dy-21,dx+2,dy-18,dx,dy-12);
+      ctx.fillStyle='rgba(255,255,200,.7)'; ctx.fill();
+    });
+    // Sparks
+    sparks.forEach(s=>{
+      s.x+=s.vx; s.y+=s.vy; s.life-=.01;
+      if(s.life<=0){s.life=.7+Math.random()*.3;s.y=H;s.x=Math.random()*W;}
+      ctx.globalAlpha=s.life; ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+      ctx.fillStyle=`hsl(${35+Math.random()*25},100%,70%)`; ctx.fill(); ctx.globalAlpha=1;
+    });
+    // OM
+    ctx.font=`bold ${Math.floor(W*.14)}px serif`;
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillStyle=`rgba(255,210,60,${.25+.1*Math.sin(t*1.5)})`;
+    ctx.fillText('ॐ',W/2,H*.42);
+    // Tilak mark
+    ctx.beginPath();
+    ctx.ellipse(W/2, H*.28, 5, 14, 0, 0, Math.PI*2);
+    ctx.fillStyle=`rgba(255,80,80,${.7+.2*Math.sin(t*2)})`; ctx.fill();
+    // subtitle
+    ctx.font=`italic ${Math.floor(W*.032)}px 'Playfair Display',serif`;
+    ctx.fillStyle='rgba(180,255,120,.5)';
+    ctx.fillText('Tilak Utsav — 22 April 2026',W/2,H*.1);
+    t+=.035; animId=requestAnimationFrame(frame);
+  }
+  frame();
+}
+
+// ── HALDI: turmeric splashes + flower burst + mehandi swirls
+function drawHaldi(canvas){
+  const ctx=canvas.getContext('2d');
+  let t=0;
+  const blobs=Array.from({length:22},()=>({
+    x:Math.random()*800,y:Math.random()*240,
+    vx:(Math.random()-.5)*.8,vy:(Math.random()-.5)*.8,
+    r:8+Math.random()*22,hue:25+Math.random()*35,alpha:.5+Math.random()*.3
+  }));
+  const flowers=Array.from({length:10},()=>({
+    x:Math.random()*800,y:Math.random()*240,
+    sz:10+Math.random()*18,speed:.3+Math.random()*.5,phase:Math.random()*Math.PI*2
+  }));
+  function frame(){
+    canvas.width=canvas.offsetWidth; canvas.height=240;
+    const W=canvas.width,H=canvas.height;
+    // bg
+    const bg=ctx.createLinearGradient(0,0,W,H);
+    bg.addColorStop(0,'#1a0e00'); bg.addColorStop(1,'#2e1c00');
+    ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+    // haldi blobs
+    blobs.forEach(b=>{
+      b.x+=b.vx; b.y+=b.vy;
+      if(b.x<-40)b.x=W+40; if(b.x>W+40)b.x=-40;
+      if(b.y<-40)b.y=H+40; if(b.y>H+40)b.y=-40;
+      const grd=ctx.createRadialGradient(b.x,b.y,0,b.x,b.y,b.r);
+      grd.addColorStop(0,`hsla(${b.hue},100%,58%,${b.alpha})`);
+      grd.addColorStop(1,`hsla(${b.hue},100%,50%,0)`);
+      ctx.fillStyle=grd; ctx.fillRect(b.x-b.r,b.y-b.r,b.r*2,b.r*2);
+    });
+    // flowers
+    flowers.forEach(f=>{
+      f.x+=f.speed; if(f.x>W+40)f.x=-40;
+      for(let i=0;i<6;i++){
+        const a=(i/6)*Math.PI*2+t*f.speed*.3+f.phase;
+        ctx.beginPath();
+        ctx.ellipse(f.x+Math.cos(a)*f.sz*.65,f.y+Math.sin(a)*f.sz*.65,f.sz*.45,f.sz*.22,a,0,Math.PI*2);
+        ctx.fillStyle=`hsla(${330+i*12},85%,72%,.85)`; ctx.fill();
+      }
+      ctx.beginPath(); ctx.arc(f.x,f.y,f.sz*.28,0,Math.PI*2);
+      ctx.fillStyle='#f0e040'; ctx.fill();
+    });
+    // mehandi swirl decorative text
+    ctx.font=`bold ${Math.floor(W*.08)}px serif`;
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillStyle=`rgba(180,90,20,${.25+.08*Math.sin(t)})`;
+    ctx.fillText('🌿 Haldi & Mehandi 🌿',W/2,H*.5);
+    // big splash
+    const r=40+10*Math.sin(t*2);
+    const grd2=ctx.createRadialGradient(W/2,H*.5,5,W/2,H*.5,r*1.5);
+    grd2.addColorStop(0,`rgba(255,210,0,${.12+.06*Math.sin(t*3)})`);
+    grd2.addColorStop(1,'transparent');
+    ctx.fillStyle=grd2; ctx.fillRect(W/2-r*2,H*.5-r*2,r*4,r*4);
+    t+=.035; animId=requestAnimationFrame(frame);
+  }
+  frame();
+}
+
+// ── RECEPTION: disco ball + confetti + spotlight beams + champagne bubbles
+function drawReception(canvas){
+  const ctx=canvas.getContext('2d');
+  let t=0;
+  const confetti=Array.from({length:70},()=>({
+    x:Math.random()*800,y:Math.random()*240,
+    vx:(Math.random()-.5)*2,vy:-.6-Math.random()*1.5,
+    w:5+Math.random()*9,h:4+Math.random()*6,
+    rot:Math.random()*Math.PI*2,rv:(Math.random()-.5)*.15,hue:Math.random()*360
+  }));
+  const bubbles=Array.from({length:20},()=>({
+    x:Math.random()*800,y:240+Math.random()*80,
+    vy:-.5-Math.random(),r:2+Math.random()*5,life:1
+  }));
+  const stars=Array.from({length:25},()=>({x:Math.random()*800,y:Math.random()*240,r:1+Math.random()*2.5,ph:Math.random()*Math.PI*2}));
+
+  function frame(){
+    canvas.width=canvas.offsetWidth; canvas.height=240;
+    const W=canvas.width,H=canvas.height;
+    const bg=ctx.createLinearGradient(0,0,0,H);
+    bg.addColorStop(0,'#000510'); bg.addColorStop(1,'#000b22');
+    ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+    // stars
+    stars.forEach(s=>{
+      ctx.globalAlpha=.3+.5*Math.abs(Math.sin(t*1.2+s.ph));
+      ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+      ctx.fillStyle='#fff'; ctx.fill();
+    });
+    ctx.globalAlpha=1;
+    // Spotlight beams
+    for(let i=0;i<8;i++){
+      const ang=t*.4+i*Math.PI/4;
+      ctx.save(); ctx.translate(W/2,35); ctx.rotate(ang);
+      const beam=ctx.createLinearGradient(0,0,0,H*1.6);
+      beam.addColorStop(0,`hsla(${i*45+t*30},100%,70%,.25)`);
+      beam.addColorStop(1,'transparent');
+      ctx.fillStyle=beam; ctx.fillRect(-5,0,10,H*1.6);
+      ctx.restore();
+    }
+    // Disco ball
+    ctx.save(); ctx.translate(W/2,38);
+    const ballR=22;
+    for(let i=0;i<7;i++) for(let j=0;j<7;j++){
+      const a=(i*52+t*25)*Math.PI/180;
+      const b=(j*26)*Math.PI/180;
+      const px=Math.cos(a)*ballR*Math.cos(b);
+      const py=-ballR+Math.sin(b)*ballR;
+      ctx.beginPath(); ctx.rect(px-3,py-2,6,3.5);
+      ctx.fillStyle=`hsl(${i*52+t*40},100%,78%)`; ctx.fill();
+    }
+    // Ball string
+    ctx.beginPath(); ctx.moveTo(0,-ballR); ctx.lineTo(0,-55);
+    ctx.strokeStyle='rgba(255,255,255,.3)'; ctx.lineWidth=1; ctx.stroke();
+    ctx.restore();
+    // Confetti
+    confetti.forEach(c=>{
+      c.x+=c.vx; c.y+=c.vy; c.rot+=c.rv;
+      if(c.y<-20){c.y=H+10;c.x=Math.random()*W;}
+      ctx.save(); ctx.translate(c.x,c.y); ctx.rotate(c.rot);
+      ctx.fillStyle=`hsl(${c.hue},90%,62%)`; ctx.fillRect(-c.w/2,-c.h/2,c.w,c.h);
+      ctx.restore();
+    });
+    // Bubbles
+    bubbles.forEach(b=>{
+      b.y+=b.vy; b.life-=.006;
+      if(b.y<-20||b.life<=0){b.y=H+10;b.x=Math.random()*W;b.life=.8+Math.random()*.2;}
+      ctx.globalAlpha=b.life*.5;
+      ctx.beginPath(); ctx.arc(b.x,b.y,b.r,0,Math.PI*2);
+      ctx.strokeStyle='rgba(200,220,255,.8)'; ctx.lineWidth=1; ctx.stroke();
+      ctx.globalAlpha=1;
+    });
+    // label
+    ctx.font=`italic bold ${Math.floor(W*.04)}px 'Playfair Display',serif`;
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillStyle=`rgba(200,228,255,${.35+.1*Math.sin(t*1.5)})`;
+    ctx.fillText('Grand Reception — 27 April 2026',W/2,H*.88);
+    t+=.035; animId=requestAnimationFrame(frame);
+  }
+  frame();
+}
+
+// ── Helper: draw heart shape
+function heart(ctx,x,y,sz,color){
+  ctx.beginPath();
+  ctx.moveTo(x,y+sz*.35);
+  ctx.bezierCurveTo(x,y-sz*.35,x-sz,y-sz*.35,x-sz,y+sz*.2);
+  ctx.bezierCurveTo(x-sz,y+sz*.8,x,y+sz*1.1,x,y+sz*1.3);
+  ctx.bezierCurveTo(x,y+sz*1.1,x+sz,y+sz*.8,x+sz,y+sz*.2);
+  ctx.bezierCurveTo(x+sz,y-sz*.35,x,y-sz*.35,x,y+sz*.35);
+  ctx.fillStyle=color; ctx.fill();
+}
+</script>
+</body>
+</html>
